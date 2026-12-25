@@ -1,0 +1,25 @@
+import 'package:flutter/material.dart';
+import 'package:fruit_hub/core/utils/app_colors.dart';
+import 'package:fruit_hub/core/utils/app_text_style.dart';
+
+class CustomBotton extends StatelessWidget {
+  const CustomBotton({super.key, required this.onPressed, required this.text});
+
+  final VoidCallback onPressed;
+  final String text;
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 54,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16)
+          ),
+          backgroundColor: AppColors.primaryColor,
+        ),
+        onPressed: onPressed, child: Text(text,style: AppTextStyle.bold16.copyWith(color: Colors.white),)),
+    );
+  }
+}

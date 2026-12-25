@@ -1,0 +1,43 @@
+Launching lib\main.dart on sdk gphone64 x86 64 in debug mode...
+Running Gradle task 'assembleDebug'...                            157.6s
+√ Built build\app\outputs\flutter-apk\app-debug.apk
+Installing build\app\outputs\flutter-apk\app-debug.apk...           3.6s
+D/FlutterJNI(12863): Beginning load of flutter...
+D/FlutterJNI(12863): flutter (null) was loaded normally!
+I/flutter (12863): [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+W/HWUI    (12863): Unknown dataspace 0
+Warning: Missing asset in fonts for Cairo
+Warning: Missing asset in fonts for Cairo
+Warning: Missing asset in fonts for Cairo
+Syncing files to device sdk gphone64 x86 64...                     111ms
+
+Flutter run key commands.
+r Hot reload. 
+R Hot restart.
+h List all available interactive commands.
+d Detach (terminate "flutter run" but leave application running).
+c Clear the screen
+q Quit (terminate the application on the device).
+
+A Dart VM Service on sdk gphone64 x86 64 is available at: http://127.0.0.1:55875/ZR6nfVXm4pk=/
+I/WindowExtensionsImpl(12863): Initializing Window Extensions, vendor API level=6, activity embedding enabled=true
+I/ample.fruit_hub(12863): Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+W/HWUI    (12863): Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+W/HWUI    (12863): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+I/Gralloc4(12863): mapper 4.x is not supported
+The Flutter DevTools debugger and profiler on sdk gphone64 x86 64 is available at: http://127.0.0.1:9101?uri=http://127.0.0.1:55875/ZR6nfVXm4pk=/
+I/Choreographer(12863): Skipped 48 frames!  The application may be doing too much work on its main thread.
+I/Choreographer(12863): Skipped 58 frames!  The application may be doing too much work on its main thread.
+I/Choreographer(12863): Skipped 36 frames!  The application may be doing too much work on its main thread.
+I/HWUI    (12863): Davey! duration=1032ms; Flags=1, FrameTimelineVsyncId=147292, IntendedVsync=3333633111788, Vsync=3334233111764, InputEventId=0, HandleInputStart=3334247936700, AnimationStart=3334248410400, PerformTraversalsStart=3334248451600, DrawStart=3334257079700, FrameDeadline=3333649778454, FrameInterval=3334245974300, FrameStartTime=16666666, SyncQueued=3334480716200, SyncStart=3334482408100, IssueDrawCommandsStart=3334483902400, SwapBuffers=3334642778900, FrameCompleted=3334667448100, DequeueBufferDuration=23160100, QueueBufferDuration=900400, GpuCompleted=3334651396200, SwapBuffersCompleted=3334667448100, DisplayPresentTime=72904454231359566, CommandSubmissionCompleted=3334642778900, 
+D/ProfileInstaller(12863): Installing profile for com.example.fruit_hub
+D/EGL_emulation(12863): app_time_stats: avg=1122.74ms min=409.97ms max=2314.35ms count=3
+W/WindowOnBackDispatcher(12863): OnBackInvokedCallback is not enabled for the application.
+W/WindowOnBackDispatcher(12863): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+W/ample.fruit_hub(12863): ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+W/ample.fruit_hub(12863): ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+D/EGL_emulation(12863): app_time_stats: avg=11244.72ms min=33.75ms max=33567.11ms count=3
+D/EGL_emulation(12863): app_time_stats: avg=388.56ms min=4.37ms max=4015.25ms count=11
+Lost connection to device.
+Terminate batch job (Y/N)? 
+^C

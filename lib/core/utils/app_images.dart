@@ -1,0 +1,49 @@
+// ignore_for_file: prefer_single_quotes
+class Assets {
+  Assets._();
+  
+  /// Assets for imagesAppleIcon
+  /// assets/images/apple_icon.svg
+  static const String imagesAppleIcon = "assets/images/apple_icon.svg";
+
+  /// Assets for imagesCheckIcon
+  /// assets/images/Check_icon.svg
+  static const String imagesCheckIcon = "assets/images/Check_icon.svg";
+
+  /// Assets for imagesFacebookIcon
+  /// assets/images/facebook_icon.svg
+  static const String imagesFacebookIcon = "assets/images/facebook_icon.svg";
+
+  /// Assets for imagesGoogleIcon
+  /// assets/images/google_icon.svg
+  static const String imagesGoogleIcon = "assets/images/google_icon.svg";
+
+  /// Assets for imagesLogo
+  /// assets/images/logo.svg
+  static const String imagesLogo = "assets/images/logo.svg";
+
+  /// Assets for imagesPageView1BackgraoundImage
+  /// assets/images/page_view_1_backgraound_image.svg
+  static const String imagesPageView1BackgraoundImage = "assets/images/page_view_1_backgraound_image.svg";
+
+  /// Assets for imagesPageView1Image
+  /// assets/images/page_view_1_image.svg
+  static const String imagesPageView1Image = "assets/images/page_view_1_image.svg";
+
+  /// Assets for imagesPageView2BackgraoundImage
+  /// assets/images/page_view_2_backgraound_image.svg
+  static const String imagesPageView2BackgraoundImage = "assets/images/page_view_2_backgraound_image.svg";
+
+  /// Assets for imagesPageView2Image
+  /// assets/images/page_view_2_image.svg
+  static const String imagesPageView2Image = "assets/images/page_view_2_image.svg";
+
+  /// Assets for imagesPlant
+  /// assets/images/plant.svg
+  static const String imagesPlant = "assets/images/plant.svg";
+
+  /// Assets for imagesSplashBottom
+  /// assets/images/splash_bottom.svg
+  static const String imagesSplashBottom = "assets/images/splash_bottom.svg";
+}
+

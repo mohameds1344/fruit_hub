@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "446200269502",
+    "project_id": "fruit-hub-cae1a",
+    "storage_bucket": "fruit-hub-cae1a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:446200269502:android:4b54a5574df5f5711bacef",
+        "android_client_info": {
+          "package_name": "com.example.fruit_hub"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "446200269502-8f0mobmlk1pnq4n5f7nphse7n0il5k9l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.fruit_hub",
+            "certificate_hash": "e65399e789d3ba6d198d3f98e1d8fa7eae7a0694"
+          }
+        },
+        {
+          "client_id": "446200269502-em21rqrnsj2tql1robh5s0adabg1s2do.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCDCwFbQunBWAAUMKrxW4U5iFjdxM-6FPw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "446200269502-em21rqrnsj2tql1robh5s0adabg1s2do.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "446200269502-qpv3ufmlulu15na5r7k6jcdgc52ulu63.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.fruitHub"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
