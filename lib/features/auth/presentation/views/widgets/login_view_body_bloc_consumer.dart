@@ -12,7 +12,9 @@ class LoginVewBodyBlocConsumer extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocConsumer<LoginCubit, LoginState>(
       listener: (context, state) {
-        if (state is LoginSuccess) {}
+        if (state is LoginSuccess) {
+          BuildErrorBar(context, 'تم تسجيل الدخول بنجاح');
+        }
         if (state is LoginFailure) {
           BuildErrorBar(context, state.message);
         }

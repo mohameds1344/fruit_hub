@@ -5,7 +5,6 @@ import 'package:fruit_hub/core/widgets/custom_Progress_hub.dart';
 import 'package:fruit_hub/features/auth/presentation/cubits/singup_cubit/signup_cubit.dart';
 import 'package:fruit_hub/features/auth/presentation/views/widgets/signup_view_body.dart';
 
-
 class SignupBodyBlocConsumer extends StatelessWidget {
   const SignupBodyBlocConsumer({super.key});
 
@@ -14,20 +13,18 @@ class SignupBodyBlocConsumer extends StatelessWidget {
     return BlocConsumer<SignUpCubit, SignUpState>(
       listener: (context, state) {
         if (state is SignUpSuccess) {
-
+          BuildErrorBar(context, 'تم تسجيل الدخول بنجاح');
         }
         if (state is SignUpFailure) {
           BuildErrorBar(context, state.message);
         }
       },
       builder: (context, state) {
-        return  CustomProgressHud(
+        return CustomProgressHud(
           isLoadin: state is SignUpLoading ? true : false,
           child: SignupViewBody(isChecked: true),
         );
       },
     );
   }
-
- 
 }
