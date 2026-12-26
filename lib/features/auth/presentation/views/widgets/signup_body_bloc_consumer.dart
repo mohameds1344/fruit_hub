@@ -13,7 +13,7 @@ class SignupBodyBlocConsumer extends StatelessWidget {
     return BlocConsumer<SignUpCubit, SignUpState>(
       listener: (context, state) {
         if (state is SignUpSuccess) {
-          BuildErrorBar(context, 'تم تسجيل الدخول بنجاح');
+          BuildErrorBar(context, 'تم انشاء حسابك بنجاح');
         }
         if (state is SignUpFailure) {
           BuildErrorBar(context, state.message);

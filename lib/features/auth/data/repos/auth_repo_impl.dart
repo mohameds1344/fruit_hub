@@ -76,7 +76,7 @@ class AuthRepoImpl extends AuthRepo {
 
   @override
   Future<Either<Failures, UserEntity>> signinWithGoogle() async {
-    User? user;
+
     try {
       var user = await firebaseAuthService.signInWithGoogle();
       var userEntity = UserModel.fromFirebaseUser(user);
@@ -91,7 +91,6 @@ class AuthRepoImpl extends AuthRepo {
       }
       return right(userEntity);
     } catch (e) {
-      await deleteUser(user);
       log('Exception is AuthRepoImpl signInWithGoogle: ${e.toString()}');
       return left(ServerFailure('لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى'));
     }
@@ -99,7 +98,7 @@ class AuthRepoImpl extends AuthRepo {
 
   @override
   Future<Either<Failures, UserEntity>> signinWithFacebook() async {
-    User? user;
+
     try {
       var user = await firebaseAuthService.signInWithFacebook();
       var userEntity = UserModel.fromFirebaseUser(user);
@@ -114,7 +113,7 @@ class AuthRepoImpl extends AuthRepo {
       }
       return right(userEntity);
     } catch (e) {
-      deleteUser(user);
+   
       log('Exception is AuthRepoImpl signInWithFacebook: ${e.toString()}');
       return left(ServerFailure('لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى'));
     }
@@ -122,7 +121,7 @@ class AuthRepoImpl extends AuthRepo {
 
   @override
   Future<Either<Failures, UserEntity>> signinWithApple() async {
-    User? user;
+
     try {
       var user = await firebaseAuthService.signInWithApple();
       var userEntity = UserModel.fromFirebaseUser(user);
@@ -137,7 +136,7 @@ class AuthRepoImpl extends AuthRepo {
       }
       return right(userEntity);
     } catch (e) {
-      deleteUser(user);
+
       log('Exception is AuthRepoImpl signInWithFacebook: ${e.toString()}');
       return left(ServerFailure('لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى'));
     }
