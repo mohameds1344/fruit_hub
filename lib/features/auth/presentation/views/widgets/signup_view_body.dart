@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fruit_hub/core/helper_functions/build_error_bar.dart';
+import 'package:fruit_hub/core/helper_functions/build_show_message.dart';
 import 'package:fruit_hub/core/widgets/custom_button.dart';
 import 'package:fruit_hub/core/widgets/custom_textfield.dart';
 import 'package:fruit_hub/core/widgets/password_field.dart';
@@ -73,7 +73,7 @@ class _SignupViewBodyState extends State<SignupViewBody> {
                         name,
                       );
                     } else {
-                      BuildErrorBar(
+                      showErrorMessage(
                         context,
                         'يجب عليك الموافقة على الشروط والاحكام ',
                       );

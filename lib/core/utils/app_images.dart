@@ -38,6 +38,10 @@ class Assets {
   /// assets/images/page_view_2_image.svg
   static const String imagesPageView2Image = "assets/images/page_view_2_image.svg";
 
+  /// Assets for imagesPesronAvatar
+  /// assets/images/pesron_avatar.svg
+  static const String imagesPesronAvatar = "assets/images/pesron_avatar.svg";
+
   /// Assets for imagesPlant
   /// assets/images/plant.svg
   static const String imagesPlant = "assets/images/plant.svg";

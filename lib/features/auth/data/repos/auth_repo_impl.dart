@@ -85,7 +85,7 @@ class AuthRepoImpl extends AuthRepo {
         documentId: user.uid,
       );
       if (isUserExist) {
-        await getUserData(documentId: user.uid);
+        return right(await getUserData(documentId: user.uid)) ;
       } else {
         await addUserData(user: userEntity);
       }
@@ -107,7 +107,7 @@ class AuthRepoImpl extends AuthRepo {
         documentId: user.uid,
       );
       if (isUserExist) {
-        await getUserData(documentId: user.uid);
+         return right(await getUserData(documentId: user.uid));
       } else {
         await addUserData(user: userEntity);
       }
@@ -130,7 +130,7 @@ class AuthRepoImpl extends AuthRepo {
         documentId: user.uid,
       );
       if (isUserExist) {
-        await getUserData(documentId: user.uid);
+         return right(await getUserData(documentId: user.uid));
       } else {
         await addUserData(user: userEntity);
       }
