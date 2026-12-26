@@ -1,18 +1,17 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fruit_hub/core/utils/app_colors.dart';
 import 'package:fruit_hub/core/utils/app_images.dart';
 import 'package:fruit_hub/core/utils/app_text_style.dart';
-import 'package:fruit_hub/core/widgets/custom_botton.dart';
+import 'package:fruit_hub/core/widgets/custom_button.dart';
 import 'package:fruit_hub/core/widgets/custom_textfield.dart';
 import 'package:fruit_hub/core/widgets/password_field.dart';
 import 'package:fruit_hub/features/auth/presentation/cubits/Login_cubit/login_cubit.dart';
 import 'package:fruit_hub/features/auth/presentation/views/widgets/dont_have_account.dart';
 import 'package:fruit_hub/features/auth/presentation/views/widgets/or_divider.dart';
 import 'package:fruit_hub/features/auth/presentation/views/widgets/social_login_button.dart';
-
-
 
 class LoginViewBody extends StatefulWidget {
   const LoginViewBody({super.key});
@@ -63,12 +62,12 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                 ],
               ),
               SizedBox(height: 32),
-              CustomBotton(
+              CustomButton(
                 onPressed: () {
                   if (formKey.currentState!.validate()) {
                     formKey.currentState!.save();
 
-                    context.read<LoginCubit>().singInWithEmailAndPassword(
+                    context.read<LoginCubit>().signInWithEmailAndPassword(
                       email,
                       password,
                     );
@@ -88,22 +87,24 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                 image: Assets.imagesGoogleIcon,
                 title: 'تسجيل بواسطة جوجل',
                 onPressed: () {
-                  context.read<LoginCubit>().siginWithGoogle();
+                  context.read<LoginCubit>().signinWithGoogle();
                 },
               ),
               SizedBox(height: 16),
-              Platform.isIOS ? Column(
-                children: [
-                  SocialLoginButton(
-                    image: Assets.imagesAppleIcon,
-                    title: 'تسجيل بواسطة أبل',
-                    onPressed: () {
-                      context.read<LoginCubit>().signinWithApple();
-                    },
-                  ),
-                  SizedBox(height: 16),
-                ],
-              ):SizedBox(),
+              Platform.isIOS
+                  ? Column(
+                      children: [
+                        SocialLoginButton(
+                          image: Assets.imagesAppleIcon,
+                          title: 'تسجيل بواسطة أبل',
+                          onPressed: () {
+                            context.read<LoginCubit>().signinWithApple();
+                          },
+                        ),
+                        SizedBox(height: 16),
+                      ],
+                    )
+                  : SizedBox(),
               SocialLoginButton(
                 image: Assets.imagesFacebookIcon,
                 title: 'تسجيل بواسطة فيسبوك',

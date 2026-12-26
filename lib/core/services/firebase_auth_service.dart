@@ -7,6 +7,10 @@ import 'package:fruit_hub/core/errors/exceptions.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class FirebaseAuthService {
+  Future deleteUser() async {
+    await FirebaseAuth.instance.currentUser!.delete();
+  }
+
   Future<User> createUserWithEmailAndPassword({
     required String email,
     required String password,
@@ -20,15 +24,15 @@ class FirebaseAuthService {
         "Excpetion is FirebasAuthSetvice.createUserWithEmailAndPassword${e.toString()}and code is ${e.code}",
       );
       if (e.code == 'weak-password') {
-        throw CustomExcepation(message: 'الرقم السري ضعيف جدا');
+        throw CustomException(message: 'الرقم السري ضعيف جدا');
       } else if (e.code == 'email-already-in-use') {
-        throw CustomExcepation(
+        throw CustomException(
           message: 'لقد قمت بالتسجيل مسبقا،الرجاء تسجيل الدخول',
         );
       } else if (e.code == 'network-request-failed') {
-        throw CustomExcepation(message: 'تاكد من الاتصال من الانترنت');
+        throw CustomException(message: 'تاكد من الاتصال من الانترنت');
       } else {
-        throw CustomExcepation(
+        throw CustomException(
           message: 'لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى',
         );
       }
@@ -36,7 +40,7 @@ class FirebaseAuthService {
       log(
         "Excpetion is FirebasAuthSetvice.createUserWithEmailAndPassword${e.toString()}",
       );
-      throw CustomExcepation(
+      throw CustomException(
         message: 'لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى',
       );
     }
@@ -57,17 +61,17 @@ class FirebaseAuthService {
         "Excpetion is FirebasAuthSetvice.SignInWithEmailAndPassword${e.toString()}and code is ${e.code}",
       );
       if (e.code == 'user-not-found') {
-        throw CustomExcepation(
+        throw CustomException(
           message: 'البريد الالكتروني او الرقم السري غير صحيح',
         );
       } else if (e.code == 'wrong-password') {
-        throw CustomExcepation(
+        throw CustomException(
           message: 'البريد الالكتروني او الرقم السري غير صحيح',
         );
       } else if (e.code == 'network-request-failed') {
-        throw CustomExcepation(message: 'تاكد من الاتصال من الانترنت');
+        throw CustomException(message: 'تاكد من الاتصال من الانترنت');
       } else {
-        throw CustomExcepation(
+        throw CustomException(
           message: 'لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى',
         );
       }
@@ -75,7 +79,7 @@ class FirebaseAuthService {
       log(
         "Excpetion is FirebasAuthSetvice.signInWithEmailAndPassword${e.toString()}",
       );
-      throw CustomExcepation(
+      throw CustomException(
         message: 'لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى',
       );
     }
@@ -98,7 +102,7 @@ class FirebaseAuthService {
     final LoginResult loginResult = await FacebookAuth.instance.login();
 
     if (loginResult.status != LoginStatus.success) {
-      throw CustomExcepation(message: 'تم إلغاء تسجيل الدخول أو فشل');
+      throw CustomException(message: 'تم إلغاء تسجيل الدخول أو فشل');
     }
 
     final OAuthCredential facebookAuthCredential =
@@ -111,14 +115,14 @@ class FirebaseAuthService {
     } on FirebaseAuthException catch (e) {
       log('signInWithFacebook: ${e.code}');
       if (e.code == 'account-exists-with-different-credential') {
-        throw CustomExcepation(
+        throw CustomException(
           message:
               'الإيميل مسجل قبل كده، سجل الدخول بالطريقة اللي استخدمتها أول مرة',
         );
       } else if (e.code == 'network-request-failed') {
-        throw CustomExcepation(message: 'تاكد من الاتصال من الانترنت');
+        throw CustomException(message: 'تاكد من الاتصال من الانترنت');
       }
-      throw CustomExcepation(
+      throw CustomException(
         message: 'لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى',
       );
     }

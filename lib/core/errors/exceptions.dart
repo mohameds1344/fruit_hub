@@ -1,11 +1,10 @@
-class CustomExcepation implements Exception {
+class CustomException implements Exception {
   final String message;
 
-  CustomExcepation({required this.message});
+  CustomException({required this.message});
 
   @override
   String toString() {
-
     return message;
   }
 }

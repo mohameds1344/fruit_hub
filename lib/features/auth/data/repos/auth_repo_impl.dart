@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:dartz/dartz.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:fruit_hub/core/errors/exceptions.dart';
 import 'package:fruit_hub/core/errors/failures.dart';
 import 'package:fruit_hub/core/services/database_service.dart';
@@ -24,21 +25,30 @@ class AuthRepoImpl extends AuthRepo {
     String password,
     String name,
   ) async {
+    User? user;
     try {
-      var user = await firebaseAuthService.createUserWithEmailAndPassword(
+      user = await firebaseAuthService.createUserWithEmailAndPassword(
         email: email,
         password: password,
       );
-      var userEntity = UserModel.fromFirebaseUser(user);
+      var userEntity = UserEntity(name: name, email: email, uId: user.uid);
       await addUserData(user: userEntity);
       return right(userEntity);
-    } on CustomExcepation catch (e) {
+    } on CustomException catch (e) {
+      await deleteUser(user);
       return left(ServerFailure(e.message));
     } catch (e) {
+      await deleteUser(user);
       log(
-        'Excepation is AuthRepoImpl createUserAndWithEmailAndPassword: ${e.toString()}',
+        'Exception is AuthRepoImpl createUserAndWithEmailAndPassword: ${e.toString()}',
       );
       return left(ServerFailure('لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى'));
+    }
+  }
+
+  Future<void> deleteUser(User? user) async {
+    if (user != null) {
+      await firebaseAuthService.deleteUser();
     }
   }
 
@@ -52,46 +62,83 @@ class AuthRepoImpl extends AuthRepo {
         email: email,
         password: password,
       );
-      return right(UserModel.fromFirebaseUser(user));
-    } on CustomExcepation catch (e) {
+      var userEntity = await getUserData(documentId: user.uid);
+      return right(userEntity);
+    } on CustomException catch (e) {
       return left(ServerFailure(e.message));
     } catch (e) {
       log(
-        'Excepation is AuthRepoImpl signInWithEmailAndPassword: ${e.toString()}',
+        'Exception is AuthRepoImpl signInWithEmailAndPassword: ${e.toString()}',
       );
       return left(ServerFailure('لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى'));
     }
   }
 
   @override
-  Future<Either<Failures, UserEntity>> siginWithGoogle() async {
+  Future<Either<Failures, UserEntity>> signinWithGoogle() async {
+    User? user;
     try {
       var user = await firebaseAuthService.signInWithGoogle();
-      return right(UserModel.fromFirebaseUser(user));
+      var userEntity = UserModel.fromFirebaseUser(user);
+      var isUserExist = await databaseService.checkDataExists(
+        path: BackendEndpoint.isUserExist,
+        documentId: user.uid,
+      );
+      if (isUserExist) {
+        await getUserData(documentId: user.uid);
+      } else {
+        await addUserData(user: userEntity);
+      }
+      return right(userEntity);
     } catch (e) {
-      log('Excepation is AuthRepoImpl signInWithGoogle: ${e.toString()}');
+      await deleteUser(user);
+      log('Exception is AuthRepoImpl signInWithGoogle: ${e.toString()}');
       return left(ServerFailure('لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى'));
     }
   }
 
   @override
-  Future<Either<Failures, UserEntity>> siginWithFacebook() async {
+  Future<Either<Failures, UserEntity>> signinWithFacebook() async {
+    User? user;
     try {
       var user = await firebaseAuthService.signInWithFacebook();
-      return right(UserModel.fromFirebaseUser(user));
+      var userEntity = UserModel.fromFirebaseUser(user);
+      var isUserExist = await databaseService.checkDataExists(
+        path: BackendEndpoint.isUserExist,
+        documentId: user.uid,
+      );
+      if (isUserExist) {
+        await getUserData(documentId: user.uid);
+      } else {
+        await addUserData(user: userEntity);
+      }
+      return right(userEntity);
     } catch (e) {
-      log('Excepation is AuthRepoImpl signInWithFacebook: ${e.toString()}');
+      deleteUser(user);
+      log('Exception is AuthRepoImpl signInWithFacebook: ${e.toString()}');
       return left(ServerFailure('لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى'));
     }
   }
 
   @override
-  Future<Either<Failures, UserEntity>> siginWithApple() async {
+  Future<Either<Failures, UserEntity>> signinWithApple() async {
+    User? user;
     try {
       var user = await firebaseAuthService.signInWithApple();
-      return right(UserModel.fromFirebaseUser(user));
+      var userEntity = UserModel.fromFirebaseUser(user);
+      var isUserExist = await databaseService.checkDataExists(
+        path: BackendEndpoint.isUserExist,
+        documentId: user.uid,
+      );
+      if (isUserExist) {
+        await getUserData(documentId: user.uid);
+      } else {
+        await addUserData(user: userEntity);
+      }
+      return right(userEntity);
     } catch (e) {
-      log('Excepation is AuthRepoImpl signInWithFacebook: ${e.toString()}');
+      deleteUser(user);
+      log('Exception is AuthRepoImpl signInWithFacebook: ${e.toString()}');
       return left(ServerFailure('لقد حدث خطأ ما، الرجاء المحاولة مرة اخرى'));
     }
   }
@@ -101,6 +148,17 @@ class AuthRepoImpl extends AuthRepo {
     await databaseService.addData(
       path: BackendEndpoint.addUserData,
       data: user.toMap(),
+      documentId: user.uId,
     );
+  }
+
+  @override
+  Future<UserEntity> getUserData({required String documentId}) async {
+    var userData = await databaseService.getData(
+      path: BackendEndpoint.getUserData,
+      uId: documentId,
+    );
+
+    return UserModel.formJsom(userData);
   }
 }

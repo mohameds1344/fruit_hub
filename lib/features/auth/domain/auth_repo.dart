@@ -14,9 +14,12 @@ abstract class AuthRepo {
     String password,
   );
 
-  Future<Either<Failures, UserEntity>> siginWithGoogle();
-  Future<Either<Failures, UserEntity>> siginWithFacebook();
-  Future<Either<Failures, UserEntity>> siginWithApple();
+  Future<Either<Failures, UserEntity>> signinWithGoogle();
+
+  Future<Either<Failures, UserEntity>> signinWithFacebook();
+
+  Future<Either<Failures, UserEntity>> signinWithApple();
 
   Future addUserData({required UserEntity user});
+  Future<UserEntity> getUserData({required String documentId});
 }

@@ -10,7 +10,7 @@ class LoginCubit extends Cubit<LoginState> {
 
   final AuthRepo authRepo;
 
-  Future<void> singInWithEmailAndPassword(String email, String password) async {
+  Future<void> signInWithEmailAndPassword(String email, String password) async {
     emit(LoginLoading());
     final result = await authRepo.signInWithEmailAndPassword(email, password);
     result.fold(
@@ -19,9 +19,9 @@ class LoginCubit extends Cubit<LoginState> {
     );
   }
 
-  Future<void> siginWithGoogle() async {
+  Future<void> signinWithGoogle() async {
     emit(LoginLoading());
-    var result = await authRepo.siginWithGoogle();
+    var result = await authRepo.signinWithGoogle();
     result.fold(
       (failure) => emit(LoginFailure(message: failure.message)),
       (userEntity) => emit(LoginSuccess(userEntity: userEntity)),
@@ -30,16 +30,16 @@ class LoginCubit extends Cubit<LoginState> {
 
   Future<void> signinWithFacebook() async {
     emit(LoginLoading());
-    var result = await authRepo.siginWithFacebook();
+    var result = await authRepo.signinWithFacebook();
     result.fold(
       (failure) => emit(LoginFailure(message: failure.message)),
       (userEntity) => emit(LoginSuccess(userEntity: userEntity)),
     );
   }
 
-   Future<void> signinWithApple() async {
+  Future<void> signinWithApple() async {
     emit(LoginLoading());
-    var result = await authRepo.siginWithApple();
+    var result = await authRepo.signinWithApple();
     result.fold(
       (failure) => emit(LoginFailure(message: failure.message)),
       (userEntity) => emit(LoginSuccess(userEntity: userEntity)),

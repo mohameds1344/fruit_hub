@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:fruit_hub/core/utils/app_colors.dart';
 import 'package:fruit_hub/core/utils/app_text_style.dart';
 
-class CustomBotton extends StatelessWidget {
-  const CustomBotton({super.key, required this.onPressed, required this.text});
+class CustomButton extends StatelessWidget {
+  const CustomButton({super.key, required this.onPressed, required this.text});
 
   final VoidCallback onPressed;
   final String text;
@@ -15,11 +15,16 @@ class CustomBotton extends StatelessWidget {
       child: TextButton(
         style: TextButton.styleFrom(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16)
+            borderRadius: BorderRadius.circular(16),
           ),
           backgroundColor: AppColors.primaryColor,
         ),
-        onPressed: onPressed, child: Text(text,style: AppTextStyle.bold16.copyWith(color: Colors.white),)),
+        onPressed: onPressed,
+        child: Text(
+          text,
+          style: AppTextStyle.bold16.copyWith(color: Colors.white),
+        ),
+      ),
     );
   }
 }
