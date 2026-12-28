@@ -11,9 +11,10 @@ class ActiveItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      flex: 2,
+      flex: 3,
       child: Center(
         child: Container(
+          padding: EdgeInsets.only(left: 16),
           decoration: ShapeDecoration(
             color: Color(0XFFEEEEEE),
             shape: RoundedRectangleBorder(

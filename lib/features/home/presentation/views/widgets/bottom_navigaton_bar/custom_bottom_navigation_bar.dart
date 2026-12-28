@@ -15,14 +15,14 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 375,
+      width:double.infinity,
       height: 70,
       decoration: ShapeDecoration(
         color: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(30),
-            topRight: Radius.circular(30),
+            topLeft: Radius.circular(25),
+            topRight: Radius.circular(25),
           ),
         ),
         shadows: [
@@ -39,9 +39,26 @@ class _CustomBottomNavigationBarState extends State<CustomBottomNavigationBar> {
           ...bottomNavigationBarItem.asMap().entries.map((e) {
             var index = e.key;
             var entity = e.value;
-            return NavigationBarItem(
-              isActive: selectedIndex == index,
-              bottomNavigationBarEntity: entity,
+            return TweenAnimationBuilder<double>(
+              tween: Tween(end: selectedIndex == index ? 3 : 2),
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeInOut,
+              builder: (context, value, child) {
+                return Expanded(flex: (value * 100).round(), child: child!);
+              },
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => setState(() => selectedIndex = index),
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: NavigationBarItem(
+                      isActive: selectedIndex == index,
+                      bottomNavigationBarEntity: entity,
+                    ),
+                  ),
+                ),
+              ),
             );
           }),
         ],

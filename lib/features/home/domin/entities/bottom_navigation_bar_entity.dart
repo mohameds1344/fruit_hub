@@ -25,7 +25,7 @@ List<BottomNavigationBarEntity> get bottomNavigationBarItem => [
    BottomNavigationBarEntity(
     activeImage: Assets.imagesBoldCart,
     inActiveImage: Assets.imagesOutlineCart,
-    name: 'سلة التسوف',
+    name: 'سلة التسوق',
   ),
   BottomNavigationBarEntity(
     activeImage: Assets.imagesBoldProfile,
