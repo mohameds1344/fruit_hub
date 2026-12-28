@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:fruit_hub/core/helper_functions/get_user.dart';
 import 'package:fruit_hub/core/utils/app_images.dart';
 import 'package:fruit_hub/core/utils/app_text_style.dart';
 import 'package:fruit_hub/core/widgets/notification_widget.dart';
@@ -20,7 +21,7 @@ class CustomHomeAppBar extends StatelessWidget {
         style: AppTextStyle.regular16.copyWith(color: Color(0xFF949D9E)),
       ),
       subtitle: Text(
-        'محمد صابر',
+       getUser().name,
         textAlign: TextAlign.right,
         style: AppTextStyle.bold16,
       ),

@@ -15,7 +15,7 @@ class LoginVewBodyBlocConsumer extends StatelessWidget {
       listener: (context, state) {
         if (state is LoginSuccess) {
           showSuccessMessage(context, 'تم تسجيل الدخول بنجاح');
-          Navigator.pushNamed(context, HomeView.routeName);
+          Navigator.pushNamedAndRemoveUntil(context, HomeView.routeName,(route)=>false);
         }
         if (state is LoginFailure) {
           showErrorMessage(context, state.message);

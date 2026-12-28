@@ -14,12 +14,12 @@ class BestSellingViewBody extends StatelessWidget {
       
           SliverToBoxAdapter(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [SizedBox(
                 height: 24,
               ),
               Text('الأكثر مبيعًا',
-              textAlign:TextAlign.right,
+
               style: AppTextStyle.bold16,),
               SizedBox(
                 height: 20,

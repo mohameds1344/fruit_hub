@@ -12,11 +12,22 @@ class UserModel extends UserEntity {
     );
   }
 
-  factory UserModel.formJsom(Map<String, dynamic> json) {
+  factory UserModel.fromJson(Map<String, dynamic> json) {
     return UserModel(
       name: json['name'],
       email: json['email'],
       uId: json['uId'],
     );
+  }
+
+  factory UserModel.fromEnitiy(UserEntity user) {
+    return UserModel(
+      name: user.name, 
+      email: user.email, 
+      uId: user.uId);
+  }
+
+  toMap() {
+    return {'name': name, 'email': email, 'uId': uId};
   }
 }
