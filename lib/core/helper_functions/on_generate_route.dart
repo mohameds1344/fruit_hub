@@ -10,9 +10,9 @@ Route<dynamic> onGenerateRoute(RouteSettings settings) {
     case SplashView.routeName:
       return MaterialPageRoute(builder: (context) => const SplashView());
     case LoginView.routeName:
-      return MaterialPageRoute(builder: (context) => const LoginView());
+      return fadeRoute(const LoginView(), settings);
     case OnBoardingView.routeName:
-      return MaterialPageRoute(builder: (constext) => const OnBoardingView());
+      return fadeRoute(const OnBoardingView(), settings);
     case SignupView.routeName:
       return MaterialPageRoute(builder: (constext) => const SignupView());
     case HomeView.routeName:
@@ -20,4 +20,16 @@ Route<dynamic> onGenerateRoute(RouteSettings settings) {
     default:
       return MaterialPageRoute(builder: (context) => const Scaffold());
   }
+}
+
+
+Route<dynamic> fadeRoute(Widget page, RouteSettings settings) {
+  return PageRouteBuilder(
+    settings: settings,
+    transitionDuration: const Duration(milliseconds: 500),
+    pageBuilder: (context, animation, secondaryAnimation) => page,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      return FadeTransition(opacity: animation, child: child);
+    },
+  );
 }

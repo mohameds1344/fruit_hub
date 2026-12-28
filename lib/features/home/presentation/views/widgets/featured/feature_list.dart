@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:fruit_hub/features/home/presentation/views/widgets/featured_item.dart';
+import 'package:fruit_hub/features/home/presentation/views/widgets/featured/featured_item.dart';
 
 class FeatureList extends StatelessWidget {
   const FeatureList({super.key});

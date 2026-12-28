@@ -6,6 +6,22 @@ class Assets {
   /// assets/images/apple_icon.svg
   static const String imagesAppleIcon = "assets/images/apple_icon.svg";
 
+  /// Assets for imagesBoldCart
+  /// assets/images/bold/cart.svg
+  static const String imagesBoldCart = "assets/images/bold/cart.svg";
+
+  /// Assets for imagesBoldHome
+  /// assets/images/bold/home.svg
+  static const String imagesBoldHome = "assets/images/bold/home.svg";
+
+  /// Assets for imagesBoldProduct
+  /// assets/images/bold/product.svg
+  static const String imagesBoldProduct = "assets/images/bold/product.svg";
+
+  /// Assets for imagesBoldProfile
+  /// assets/images/bold/profile.svg
+  static const String imagesBoldProfile = "assets/images/bold/profile.svg";
+
   /// Assets for imagesCheckIcon
   /// assets/images/Check_icon.svg
   static const String imagesCheckIcon = "assets/images/Check_icon.svg";
@@ -29,6 +45,22 @@ class Assets {
   /// Assets for imagesNotification
   /// assets/images/notification.svg
   static const String imagesNotification = "assets/images/notification.svg";
+
+  /// Assets for imagesOutlineCart
+  /// assets/images/outline/cart.svg
+  static const String imagesOutlineCart = "assets/images/outline/cart.svg";
+
+  /// Assets for imagesOutlineHome
+  /// assets/images/outline/home.svg
+  static const String imagesOutlineHome = "assets/images/outline/home.svg";
+
+  /// Assets for imagesOutlineProduct
+  /// assets/images/outline/product.svg
+  static const String imagesOutlineProduct = "assets/images/outline/product.svg";
+
+  /// Assets for imagesOutlineProfile
+  /// assets/images/outline/profile.svg
+  static const String imagesOutlineProfile = "assets/images/outline/profile.svg";
 
   /// Assets for imagesPageView1BackgraoundImage
   /// assets/images/page_view_1_backgraound_image.svg
