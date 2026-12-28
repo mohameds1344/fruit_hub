@@ -139,4 +139,8 @@ class FirebaseAuthService {
 
     return credential.user!;
   }
+
+  bool isLoggedIn(){
+    return FirebaseAuth.instance.currentUser != null ;
+  }
 }

@@ -49,6 +49,7 @@ abstract class AppTextStyle {
     fontWeight: FontWeight.w600,
     fontSize: 11,
   );
+  
 
   static const TextStyle medium15 = TextStyle(
     fontWeight: FontWeight.w500,
